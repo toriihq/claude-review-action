@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   claude-review:
-    runs-on: ubuntu-latest
+    runs-on: fw-torii-small
     timeout-minutes: 20
     if: |
       (github.event_name == 'pull_request' && github.event.label.name == 'claude-review') ||
@@ -31,7 +31,7 @@ jobs:
       actions: read
       checks: read
     steps:
-      - uses: toriihq/claude-review-action@v1
+      - uses: FW-Torii/claude-review-action@v1
         with:
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
           review-guide-path: .github/claude-review-guide.md

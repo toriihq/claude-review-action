@@ -1,6 +1,6 @@
 name: 'Claude Code Review'
 description: 'AI-powered code review using Claude. Handles diff capture, re-review reconciliation, cost tracking, and configurable review authority.'
-author: 'toriihq'
+author: 'FW-Torii'
 
 branding:
   icon: 'eye'
