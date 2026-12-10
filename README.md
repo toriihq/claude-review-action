@@ -20,7 +20,7 @@ on:
 
 jobs:
   review:
-    runs-on: ubuntu-latest
+    runs-on: fw-torii-small
     if: github.event.label.name == 'claude-review'
     permissions:
       contents: write
@@ -30,10 +30,12 @@ jobs:
       actions: read
       checks: read
     steps:
-      - uses: toriihq/claude-review-action@v1
+      - uses: FW-Torii/claude-review-action@v1
         with:
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
 ```
+
+> **Runner:** the examples use `fw-torii-small`, the organization's self-hosted runner. GitHub-hosted runners such as `ubuntu-latest` are refused by the organization's IP allow list, so the review cannot fetch the repository from them.
 
 **2. Add your API key** — Go to repo **Settings > Secrets > Actions** and add `ANTHROPIC_API_KEY` ([get one here](https://console.anthropic.com))
 
@@ -54,7 +56,7 @@ The action works out of the box, but reviews improve dramatically when you tell 
 ### Level 1: Tell Claude what it's reviewing
 
 ```yaml
-- uses: toriihq/claude-review-action@v1
+- uses: FW-Torii/claude-review-action@v1
   with:
     anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
     context-intro: "You are a code reviewer for Acme's billing service — a Node.js/TypeScript API that processes payments and manages subscriptions."
@@ -65,7 +67,7 @@ One sentence about your project, tech stack, and domain. Default is `"You are a 
 ### Level 2: Add critical rules
 
 ```yaml
-- uses: toriihq/claude-review-action@v1
+- uses: FW-Torii/claude-review-action@v1
   with:
     anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
     context-intro: "You are a code reviewer for Acme's billing service."
@@ -84,7 +86,7 @@ These become BLOCKER-level findings. Keep it to 3-7 rules — too many dilutes t
 For detailed review standards, create `.github/claude-review-guide.md` in your repo and point to it:
 
 ```yaml
-- uses: toriihq/claude-review-action@v1
+- uses: FW-Torii/claude-review-action@v1
   with:
     anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
     context-intro: "You are a code reviewer for Acme's billing service."
@@ -133,7 +135,7 @@ concurrency:
 
 jobs:
   claude-review:
-    runs-on: ubuntu-latest
+    runs-on: fw-torii-small
     timeout-minutes: 20
     if: |
       (github.event_name == 'pull_request' && github.event.label.name == 'claude-review') ||
@@ -147,7 +149,7 @@ jobs:
       actions: read
       checks: read
     steps:
-      - uses: toriihq/claude-review-action@v1
+      - uses: FW-Torii/claude-review-action@v1
         with:
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
           # Add your customization here:

@@ -8,7 +8,7 @@ on:
 
 jobs:
   review:
-    runs-on: ubuntu-latest
+    runs-on: fw-torii-small
     if: github.event.label.name == 'claude-review'
     permissions:
       contents: write
@@ -18,6 +18,6 @@ jobs:
       actions: read
       checks: read
     steps:
-      - uses: toriihq/claude-review-action@v1
+      - uses: FW-Torii/claude-review-action@v1
         with:
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}

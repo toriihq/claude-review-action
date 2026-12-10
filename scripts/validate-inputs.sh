@@ -13,7 +13,7 @@ if [ -z "${ANTHROPIC_API_KEY:-}" ]; then
 
 The `ANTHROPIC_API_KEY` secret is not set. Add it in your repo or org settings.
 
-See the [setup guide](https://github.com/toriihq/claude-review-action#setup).
+See the [setup guide](https://github.com/FW-Torii/claude-review-action#setup).
 MSG
 )"
   echo "::error::Missing ANTHROPIC_API_KEY. Make sure the secret is set in your repo or org settings."
@@ -65,7 +65,7 @@ if [ "$HTTP_STATUS" = "401" ] || [ "$HTTP_STATUS" = "403" ]; then
 
 The \`ANTHROPIC_API_KEY\` secret is set but the key is invalid or unauthorized. Check the secret value in your repo or org settings.
 
-See the [setup guide](https://github.com/toriihq/claude-review-action#setup).
+See the [setup guide](https://github.com/FW-Torii/claude-review-action#setup).
 MSG
 )"
   echo "::error::ANTHROPIC_API_KEY is invalid (HTTP $HTTP_STATUS). Check that the secret value is correct."
